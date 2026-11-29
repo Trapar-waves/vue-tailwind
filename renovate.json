@@ -3,11 +3,5 @@
   "extends": [
     "config:recommended"
   ],
-  "rangeStrategy": "bump",
-  "packageRules": [
-    {
-      "matchPackageNames": [],
-      "enabled": false
-    }
-  ]
+  "rangeStrategy": "bump"
 }
