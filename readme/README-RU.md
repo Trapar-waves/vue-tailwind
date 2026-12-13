@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="../assets/readme/logo.svg" width="56" height="56" alt="Trapar Waves">
+</p>
+
 # @trapar-waves/vue-tailwind
 
 [![npm version](https://img.shields.io/npm/v/@trapar-waves/vue-tailwind)](https://www.npmjs.com/package/@trapar-waves/vue-tailwind)
@@ -7,11 +11,19 @@
 [![CI Status](https://img.shields.io/github/actions/workflow/status/Trapar-waves/vue-tailwind/release.yml?label=CI)](https://github.com/Trapar-waves/vue-tailwind/actions/workflows/release.yml)
 [![Renovate](https://img.shields.io/badge/renovate-enabled-blue)](https://renovatebot.com/)
 
-[English](../README.md) | [中文](/readme/README-CN.md) | [日本語](/readme/README-JP.md)
-
-> Шаблон проекта Vue 3 с интеграцией Tailwind CSS и современными инструментами разработки для быстрой фронтенд-разработки.
-
 [English](../README.md) | [中文](./README-CN.md) | [日本語](./README-JP.md)
+
+> Минимальный стартовый шаблон Vue 3 + Tailwind CSS 4 на Rsbuild.
+
+![Vue Tailwind](../assets/readme/hero.svg)
+
+![Превью Vue Tailwind](../assets/readme/preview.jpeg)
+
+## 🚀 Демо
+
+[trapar-waves.github.io/vue-tailwind](https://trapar-waves.github.io/vue-tailwind/)
+
+![Features](../assets/readme/headers/features.svg)
 
 - **Vue 3**: Используйте последние возможности Vue для создания пользовательских интерфейсов.
 - **Tailwind CSS v4**: CSS-фреймворк с подходом utility-first для быстрой разработки UI.
@@ -22,7 +34,7 @@
 - **ESLint & Конфигурация Antfu**: Принудительное соблюдение стиля кода и лучших практик.
 - **PostCSS**: Обработка CSS с `@tailwindcss/postcss` для оптимальной интеграции Tailwind.
 
-![Contributing](../assets/readme/headers/contributing.svg)
+![Tech Stack](../assets/readme/headers/tech-stack.svg)
 
 - **Фреймворк**: [Vue 3](https://v3.vuejs.org/)
 - **Стилизация**: [Tailwind CSS v4](https://tailwindcss.com/)
@@ -32,104 +44,107 @@
 - **Линтинг**: [ESLint](https://eslint.org/) с [конфигурацией Antfu](https://github.com/antfu/eslint-config)
 - **Иконки**: [Iconify](https://iconify.design/) с [плагином Tailwind](https://docs.iconify.design/)
 
-Полный список зависимостей см. в файле [package.json](./package.json).
+Полный список зависимостей смотрите в [package.json](../package.json).
 
-## 🚀 Быстрый старт
+![Getting Started](../assets/readme/headers/getting-started.svg)
 
 ### Предварительные требования
 
-- Node.js (>= 18.x рекомендуется)
-- Менеджер пакетов (npm, yarn или pnpm)
+- Node.js >= 24
+- pnpm, npm или bun
 
-```bash
-node -v
-npm -v # или yarn -v / pnpm -v
-```
-
-### Создание проекта
-
-Создайте новый проект с использованием шаблона:
+### Установка
 
 ```bash
 pnpm create trapar-waves
 ```
 
-### Установка зависимостей
-
-Перейдите в каталог проекта и установите зависимости:
+Другие менеджеры пакетов:
 
 ```bash
-# С использованием npm
-npm install
+npm create trapar-waves
+pnpm dlx create-trapar-waves
+bunx create-trapar-waves
+```
 
-# С использованием yarn
-yarn install
+Затем выберите шаблон `vue-tailwind`, установите зависимости через `pnpm install` и запустите `pnpm dev`.
 
-# С использованием pnpm
-pnpm install
+### GitHub Pages
+
+Отправка тега версии, соответствующего `v*`, запускает [`.github/workflows/pages.yml`](../.github/workflows/pages.yml): сборка идёт с `BASE_PATH=/<repository-name>/`, `dist/index.html` копируется в `dist/404.html` для SPA-роутинга, затем результат публикуется на GitHub Pages. В настройках репозитория **Settings → Pages** один раз укажите **Source** = **GitHub Actions**.
+
+```bash
+BASE_PATH=/vue-tailwind/ pnpm run build && pnpm preview
+```
+
+PowerShell:
+
+```powershell
+$env:BASE_PATH="/vue-tailwind/"; pnpm run build; pnpm preview
 ```
 
 ### Разработка
 
-Запустите сервер разработки:
-
 ```bash
-# С использованием npm
-npm run dev
-
-# С использованием yarn
-yarn dev
-
-# С использованием pnpm
 pnpm dev
 ```
 
 ### Сборка
 
-Создайте производственную сборку:
-
 ```bash
-# С использованием npm
-npm run build
-
-# С использованием yarn
-yarn build
-
-# С использованием pnpm
 pnpm build
 ```
 
-### Предварительный просмотр
-
-Локальный предварительный просмотр производственной сборки:
+### Предпросмотр
 
 ```bash
-# С использованием npm
-npm run preview
-
-# С использованием yarn
-yarn preview
-
-# С использованием pnpm
 pnpm preview
 ```
 
-## 🧪 Линтинг
-
-Проверьте код с помощью ESLint:
+### Линтинг
 
 ```bash
-# С использованием npm
-npm run lint
-
-# С использованием yarn
-yarn lint
-
-# С использованием pnpm
 pnpm lint
 ```
 
-## 🤝 Участие в разработке
+![Project Structure](../assets/readme/headers/project-structure.svg)
+
+```
+├── src/                # Исходный код
+│   ├── App.vue         # Корневой компонент
+│   ├── index.css       # Глобальные стили (импорт Tailwind)
+│   └── index.ts        # Точка входа
+├── assets/             # Графика для README
+├── rsbuild.config.ts   # Конфигурация Rsbuild
+├── tsconfig.json       # Конфигурация TypeScript
+├── eslint.config.js    # Конфигурация ESLint
+└── package.json        # Зависимости и скрипты проекта
+```
+
+## 🧹 Чек-лист
+
+- [ ] Измените `name` и `description` в `package.json`
+- [ ] Замените заголовок страницы и favicon
+- [ ] Укажите своего правообладателя в `LICENSE`
+- [ ] Удалите `release.yml` (он публикует пакет в npm) и ненужный `pages.yml`
+- [ ] Задайте `BASE_PATH`, если сайт разворачивается по подпути
+- [ ] Удалите демонстрационные данные
+
+## 🧭 Какой шаблон выбрать
+
+| Шаблон | Когда выбирать |
+|---|---|
+| React Tailwind | нужен минимальный каркас React + Tailwind |
+| React Mantine Tailwind | нужны готовые компоненты Mantine вместе с утилитами Tailwind |
+| React TanStack | нужны типобезопасный роутинг и кэш серверного состояния |
+| React Ant Design Pro | нужен корпоративный каркас админки или дашборда |
+| React Three MapLibre | нужны 3D-карты на MapLibre |
+| React VisGL MapLibre | нужна масштабная геовизуализация на Deck.gl |
+| Vue Tailwind | нужен минимальный каркас Vue 3 |
+| CLI Template | нужен CLI на Node с бандлингом и цветными логами |
+| LLM Template | нужно типизированное AI-приложение с тестами |
+
+![Contributing](../assets/readme/headers/contributing.svg)
 
 Вклад приветствуется! Вот как вы можете поучаствовать:
 
@@ -141,19 +156,22 @@ pnpm lint
 
 Убедитесь, что ваш код соответствует руководящим принципам по стилю проекта и проходит все тесты.
 
+![License](../assets/readme/headers/license.svg)
+
+MIT License © 2025 Trapar Waves
+
 ## 👤 Автор
 
-**Rikka**
-
-- Email: [admin@rikka.cc](mailto:admin@rikka.cc)
-- GitHub: [Muromi-Rikka](https://github.com/Muromi-Rikka)
-
-## 📄 Лицензия
-
-Этот проект лицензирован по лицензии MIT - см. файл [LICENSE](./LICENSE) для получения подробной информации.
+- **Rikka:** [admin@rikka.cc](mailto:admin@rikka.cc)
+- **Профиль GitHub:** [Muromi-Rikka](https://github.com/Muromi-Rikka)
 
 ## 🔗 Ссылки
 
-- **Репозиторий**: [https://github.com/Trapar-waves/vue-tailwind](https://github.com/Trapar-waves/vue-tailwind)
-- **Домашняя страница**: [https://github.com/Trapar-waves/vue-tailwind](https://github.com/Trapar-waves/vue-tailwind)
-- **Проблемы**: [https://github.com/Trapar-waves/vue-tailwind/issues](https://github.com/Trapar-waves/vue-tailwind/issues)
+- **Репозиторий:** https://github.com/Trapar-waves/vue-tailwind
+- **Issues:** https://github.com/Trapar-waves/vue-tailwind/issues
+- **Сайт:** https://trapar-waves.github.io/website/
+- **Документация:** https://trapar-waves.github.io/website/docs/
+
+---
+
+Название вдохновлено волнами трапар из «Эврики 7» — мы просто делаем шаблоны, которые на них катаются.

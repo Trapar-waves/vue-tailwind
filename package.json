@@ -3,14 +3,14 @@
   "type": "module",
   "version": "2.0.2",
   "packageManager": "pnpm@12.29.0",
-  "description": "A Vue 3 project template integrated with Tailwind CSS for rapid frontend development",
+  "description": "Minimal Vue 3 + Tailwind CSS 4 starter built on Rsbuild.",
   "author": {
     "email": "admin@rikka.cc",
     "name": "Rikka",
     "url": "https://github.com/Muromi-Rikka"
   },
   "license": "MIT",
-  "homepage": "https://github.com/Trapar-waves/vue-tailwind",
+  "homepage": "https://trapar-waves.github.io/website/templates/vue-tailwind/",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/Trapar-waves/vue-tailwind.git"
