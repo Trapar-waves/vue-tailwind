@@ -2,7 +2,7 @@
   "name": "@trapar-waves/vue-tailwind",
   "type": "module",
   "version": "2.0.2",
-  "packageManager": "pnpm@12.29.0",
+  "packageManager": "pnpm@12.30.1",
   "description": "Minimal Vue 3 + Tailwind CSS 4 starter built on Rsbuild.",
   "author": {
     "email": "admin@rikka.cc",
