@@ -40,7 +40,7 @@
   },
   "dependencies": {
     "@vueuse/core": "^15.1.0",
-    "vue": "^3.5.47"
+    "vue": "^3.5.48"
   },
   "devDependencies": {
     "@iconify/json": "^2.2.570",
